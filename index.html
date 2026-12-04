@@ -1597,7 +1597,7 @@
 <div class="fv" id="fv" role="dialog" aria-modal="true" aria-label="Suit photo" aria-hidden="true">
   <img class="fv__img" id="fvImg" src="" alt="">
   <div class="fv__top"><span class="fv__count" id="fvCount"></span><button class="fv__close" id="fvClose" type="button" aria-label="Close">&#10005;</button></div>
-  <div class="fv__cap"><h3 class="fv__name" id="fvName"></h3><a class="fv__get" id="fvGet" href="https://wa.me/918555002624" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Get this made</a><span class="fv__hint">Swipe for more &middot; swipe down to close</span></div>
+  <div class="fv__cap"><h3 class="fv__name" id="fvName"></h3><a class="fv__get" id="fvGet" href="https://wa.me/918555002624" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Get this made</a><span class="fv__hint"><span class="fv__t">Swipe for more &middot; swipe down to close</span><span class="fv__k">&larr; &rarr; for more &middot; Esc to close</span></span></div>
 </div>
 <style>
 .fv{position:fixed;inset:0;z-index:10050;background:#060403;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s;touch-action:none;overflow:hidden}
@@ -1611,6 +1611,11 @@
 .fv__count{font-family:var(--f-wide);font-size:10px;letter-spacing:.2em;color:#e8cfae}
 .fv__close{width:42px;height:42px;border-radius:50%;border:1px solid rgba(232,207,174,.5);background:rgba(20,14,10,.5);color:#f3dcc0;font-size:15px;display:grid;place-items:center}
 .fv__name{margin:0;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:26px;color:#fff}
+.fv:after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(232,207,174,.2);border-top-color:#e8cfae;opacity:0;pointer-events:none;transition:opacity .2s;animation:hmisSpin .8s linear infinite}
+.fv.is-loading:after{opacity:1}
+.fv__k{display:none}
+@media (hover:hover) and (pointer:fine){.fv__t{display:none}.fv__k{display:inline}}
+.fv.is-loading .fv__img{opacity:0!important}
 .fv__hint{font-family:var(--f-wide);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,207,174,.7)}
 </style>
 <script>
@@ -1628,16 +1633,16 @@ document.addEventListener('click', function (e) {
 }, true);
 </script>
 <script>
-/* phones: tapping a suit photo opens it full screen; swipe through every suit, swipe down to close */
+/* tapping/clicking a suit photo opens it full screen; swipe (or arrow keys) through every suit, swipe down (or Esc) to close */
 (function () {
-  var phone = matchMedia('(max-width:760px)');
   var fv = document.getElementById('fv'), img = document.getElementById('fvImg'), nm = document.getElementById('fvName'), cnt = document.getElementById('fvCount');
   var seq = [], at = 0;
   function show(i, dir) {
     at = (i + seq.length) % seq.length; var s = seq[at];
     img.classList.remove('--anim'); img.style.transition = 'none';
     img.style.transform = dir ? 'translateX(' + (dir * 40) + '%)' : 'scale(.97)'; img.style.opacity = '0';
-    img.src = s.src; img.alt = s.name; nm.textContent = s.name; cnt.textContent = (at + 1) + ' / ' + seq.length;
+    fv.classList.add('is-loading'); img.onload = img.onerror = function () { fv.classList.remove('is-loading'); };
+    img.src = s.src; img.alt = s.name; if (img.complete && img.naturalWidth) fv.classList.remove('is-loading'); nm.textContent = s.name; cnt.textContent = (at + 1) + ' / ' + seq.length;
     document.getElementById('fvGet').href = window.pbSuitWa(s.name, s.src);
     void img.offsetWidth; img.style.transition = ''; img.classList.add('--anim'); img.style.transform = 'none'; img.style.opacity = '1';
     [1, -1].forEach(function (o) { var p = seq[(at + o + seq.length) % seq.length]; if (p) (new Image()).src = p.src; });
@@ -1658,7 +1663,6 @@ document.addEventListener('click', function (e) {
   }
   function close() { fv.classList.remove('open'); fv.setAttribute('aria-hidden', 'true'); }
   document.addEventListener('click', function (e) {
-    if (!phone.matches) return;
     var pic = e.target.closest && e.target.closest('.scat__pic'); if (!pic) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if (pic._swipeT && Date.now() - pic._swipeT < 600) return;
