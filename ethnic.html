@@ -423,7 +423,7 @@ window.pbOutfitWa = function (d, k) {
       return '<div class="eth__card" role="button" tabindex="0" style="--i:' + k + '" data-k="' + k + '">' +
              '<figure><div class="eth__slides">' + imgs + '</div></figure><hr><h3>' + it[0] + '</h3>' +
              '<a class="eth__get" href="' + window.pbOutfitWa(d, k) + '" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Get this made</a></div>' +
-             (k === Math.min(3, d.items.length - 1) ? FAM : '');
+             (k === d.items.length - 1 ? FAM : '');
     }).join('');
     grid.insertAdjacentHTML('beforeend', '<p class="eth__legal">This site uses cookies and analytics (Google, Microsoft Clarity) to improve your experience. <a href="./privacy.html">Privacy note</a></p>');
     setupSlides(d);
