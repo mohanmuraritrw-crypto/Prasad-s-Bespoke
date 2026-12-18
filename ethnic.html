@@ -37,6 +37,8 @@
     .eth__hint i{width:6px;height:6px;border-radius:50%;background:#e8cfae;box-shadow:0 0 0 0 rgba(232,207,174,.6);animation:ethHintPulse 1.8s ease-out infinite}
     .eth__hint.is-off,.eth.is-open .eth__hint,.eth.is-soon .eth__hint{opacity:0}
   }
+  .eth__price{margin:5px 0 0;font-family:"Montserrat",Arial,sans-serif;font-size:12px;letter-spacing:.06em;color:var(--gold-2)}
+  @media (max-width:760px){.eth__price{margin-top:3px;font-size:11px}}
   /* h1 keeps the small gold label look */
   h1.eth__eye{margin:0;font-weight:400}
   /* catalogue photos: only the photo on show is visible at rest, so no sliver of the next one shows */
@@ -364,6 +366,14 @@ window.pbAskWa = function (what) {
   var lead = window.pbFromAd() ? 'I have seen your ad and I\u2019m interested in ' : 'Hi, I\u2019m interested in ';
   return 'https://wa.me/918555002624?text=' + encodeURIComponent(lead + what);
 };
+/* starting price for each outfit (₹), by its /o/ page name */
+window.PB_PRICE = {'kurta-01':5500,'kurta-02':5800,'kurta-03':5200,'kurta-04':5950,'kurta-05':7000,'kurta-06':6500,'kurta-07':7500,
+  'sherwani-01':32000,'sherwani-02':18000,'sherwani-03':18000,'sherwani-04':22000,
+  'bandhgala-01':19500,'bandhgala-02':18500,'bandhgala-03':19000,'bandhgala-04':19500,'bandhgala-05':19500,'bandhgala-06':19200};
+window.pbPrice = function (d, k) {
+  var v = window.PB_PRICE[d.id.replace(/s$/, '') + '-' + ('0' + (k + 1)).slice(-2)];
+  return v ? '<p class="eth__price">\u20b9' + v.toLocaleString('en-IN') + ' onwards</p>' : '';
+};
 window.pbOutfitWa = function (d, k) {
   var it = d.items[k], slug = d.id.replace(/s$/, '') + '-' + ('0' + (k + 1)).slice(-2);
   var lead = window.pbFromAd() ? 'I have seen your ad and I would like this outfit made: ' : 'Hi, I\u2019d like this outfit made for me: ';
@@ -484,7 +494,7 @@ window.pbOutfitWa = function (d, k) {
         return '<img src="' + src + '" alt="' + (it[2] || it[0]) + (pics.length > 1 ? ', view ' + (j + 1) : '') + '" width="' + wh[0] + '" height="' + wh[1] + '" loading="lazy" decoding="async"' + (j ? '' : ' class="is-cur"') + '>';
       }).join('');
       return '<div class="eth__card" role="button" tabindex="0" style="--i:' + k + '" data-k="' + k + '">' +
-             '<figure><div class="eth__slides">' + imgs + '</div></figure><hr><h3>' + it[0] + '</h3>' +
+             '<figure><div class="eth__slides">' + imgs + '</div></figure><hr><h3>' + it[0] + '</h3>' + pbPrice(d, k) +
              '<a class="eth__get" href="' + window.pbOutfitWa(d, k) + '" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Get this made</a></div>' +
              (k === d.items.length - 1 ? FAM : '');
     }).join('');
