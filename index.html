@@ -22,6 +22,7 @@
   <script>setTimeout(function(){var b=document.getElementById("boot-hide");b&&b.remove()},5000)</script>
   <noscript><style>body{visibility:visible!important}</style></noscript>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&family=Jost:wght@300;400;500&family=Inter+Tight:wght@300;400;500&family=Krona+One&family=Pinyon+Script&family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400&display=swap">
@@ -156,6 +157,9 @@
   .header.is-top::before,.header.is-top::after{opacity:0!important}
   .header.is-top .nl,.header.is-top .hdr-brand{color:#ffffff!important}
   .header.is-top .burger i{background:#ffffff!important}
+  .burger::before{content:"";position:absolute;left:-8px;right:-8px;top:-15px;bottom:-15px}
+  .menu .close::before{content:"";position:absolute;left:-4px;right:-4px;top:-14px;bottom:-14px}
+  @media (max-width:760px){body:has(.fv.open) .wa{opacity:0;pointer-events:none}}
   .header:not(.is-top) .hdr-brand__name,.header:not(.is-top) .hdr-brand__sub{background:linear-gradient(100deg,#b8875a 0%,#d9b48a 45%,#a8784c 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
   </style>
 <style>
@@ -510,13 +514,14 @@
   <a href="#reviews" class="t-bronze">Clients</a>
   <a href="#visit" class="t-bronze">Visit Us</a>
   <a href="https://wa.me/918555002624?text=Hello%20Prasad%E2%80%99s%20Bespoke%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn-pill --line" style="font-family:var(--f-wide);font-size:12px;margin-top:20px">Book an Appointment</a>
+  <a href="tel:+918555002624" class="btn-pill --line" style="font-family:var(--f-wide);font-size:12px">Call +91 85550 02624</a>
 </div>
 
 <main id="top">
 
   <!-- ═══ HERO ═══ -->
   <section class="hero hero--split" aria-label="Prasads Bespoke">
-    <h1 class="sr-only">Prasads Bespoke</h1>
+    <h1 class="sr-only">Prasad's Bespoke</h1>
     <a class="hs__side" href="#/suits" aria-label="Explore Bespoke Suits">
       <img src="./images/suits/navy-pin-db-2.webp" alt="Navy pinstripe double-breasted suit by Prasad's Bespoke" class="--suit">
       <div class="hs__txt"><span class="hs__eye">The Tailoring House</span><span class="hs__name">Bespoke Suits</span><span class="hs__cta">Explore Suits</span></div>
@@ -782,6 +787,7 @@
       <div class="hvis__btns">
         <a class="grev__btn --solid" href="https://www.google.com/maps/search/?api=1&amp;query=Prasad%27s+Bespoke&amp;query_place_id=ChIJ8Zj4ghqayzsR7zmbgsQEm_c" target="_blank" rel="noopener">Get directions</a>
         <a class="grev__btn" href="https://wa.me/918555002624" target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="grev__btn" href="tel:+918555002624">Call us</a>
       </div>
     </div>
   </section>
@@ -808,7 +814,7 @@
       <span>© 2026 Prasads Bespoke. All rights reserved.</span>
       <span class="fnote">This site uses cookies and analytics (Google, Microsoft Clarity) to improve your experience. <a href="./privacy.html">Privacy note</a></span>
       
-      <span class="credit">Photography: Pexels</span>
+      
     </div>
   </div>
 </footer>
@@ -828,7 +834,7 @@
     </div>
 
     <section class="scat" aria-labelledby="scatTitle">
-      <h1 class="scat__title" id="scatTitle">Bespoke Suits</h1>
+      <h2 class="scat__title" id="scatTitle">Bespoke Suits</h2>
       <p class="scat__intro">The house&rsquo;s core expression of tailoring. Cut by hand, built across three fittings and finished in our Hyderabad atelier, every suit is made to frame the body with quiet authority and lasting ease.</p>
       <div id="formals" aria-hidden="true"></div>
 
@@ -854,12 +860,12 @@
       </div>
 
       <ul class="scat__grid" id="scatGrid">
-        <li class="scat__item" data-cat="suit" data-name="Plum Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" src="./images/suits/plum-db-1.webp" alt="Plum Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" src="./images/suits/plum-db-2.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 2"></button><button type="button" class="scat__dot" aria-label="View 2 of 2"></button></div></div><h3 class="scat__name">Plum Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
-        <li class="scat__item" data-cat="suit" data-name="Navy Chalk Stripe Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" src="./images/suits/navy-chalk-db-1.webp" alt="Navy Chalk Stripe Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" src="./images/suits/navy-chalk-db-2.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 2"></button><button type="button" class="scat__dot" aria-label="View 2 of 2"></button></div></div><h3 class="scat__name">Navy Chalk Stripe Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
-        <li class="scat__item" data-cat="suit" data-name="Navy Pinstripe Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" src="./images/suits/navy-pin-db-1.webp" alt="Navy Pinstripe Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" src="./images/suits/navy-pin-db-2.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 2"></button><button type="button" class="scat__dot" aria-label="View 2 of 2"></button></div></div><h3 class="scat__name">Navy Pinstripe Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
-        <li class="scat__item" data-cat="suit" data-name="Navy Monochrome Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" src="./images/suits/navy-mono-db-1.webp" alt="Navy Monochrome Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" src="./images/suits/navy-mono-db-2.webp" alt="" aria-hidden="true" class="scat__img"><img loading="lazy" src="./images/suits/navy-mono-db-3.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 3"></button><button type="button" class="scat__dot" aria-label="View 2 of 3"></button><button type="button" class="scat__dot" aria-label="View 3 of 3"></button></div></div><h3 class="scat__name">Navy Monochrome Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
-        <li class="scat__item" data-cat="suit" data-name="Tobacco Brown Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" src="./images/suits/tobacco-db-1.webp" alt="Tobacco Brown Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" src="./images/suits/tobacco-db-2.webp" alt="" aria-hidden="true" class="scat__img"><img loading="lazy" src="./images/suits/tobacco-db-3.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 3"></button><button type="button" class="scat__dot" aria-label="View 2 of 3"></button><button type="button" class="scat__dot" aria-label="View 3 of 3"></button></div></div><h3 class="scat__name">Tobacco Brown Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
-        <li class="scat__item" data-cat="suit" data-name="Navy Windowpane Check Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" src="./images/suits/navy-check-1.webp" alt="Navy Windowpane Check Suit" class="scat__img is-on"><img loading="lazy" src="./images/suits/navy-check-2.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 2"></button><button type="button" class="scat__dot" aria-label="View 2 of 2"></button></div></div><h3 class="scat__name">Navy Windowpane Check Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
+        <li class="scat__item" data-cat="suit" data-name="Plum Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" decoding="async" width="1000" height="1401" src="./images/suits/plum-db-1.webp" alt="Plum Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/plum-db-2.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 2"></button><button type="button" class="scat__dot" aria-label="View 2 of 2"></button></div></div><h3 class="scat__name">Plum Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
+        <li class="scat__item" data-cat="suit" data-name="Navy Chalk Stripe Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/navy-chalk-db-1.webp" alt="Navy Chalk Stripe Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/navy-chalk-db-2.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 2"></button><button type="button" class="scat__dot" aria-label="View 2 of 2"></button></div></div><h3 class="scat__name">Navy Chalk Stripe Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
+        <li class="scat__item" data-cat="suit" data-name="Navy Pinstripe Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/navy-pin-db-1.webp" alt="Navy Pinstripe Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/navy-pin-db-2.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 2"></button><button type="button" class="scat__dot" aria-label="View 2 of 2"></button></div></div><h3 class="scat__name">Navy Pinstripe Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
+        <li class="scat__item" data-cat="suit" data-name="Navy Monochrome Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" decoding="async" width="1000" height="1363" src="./images/suits/navy-mono-db-1.webp" alt="Navy Monochrome Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/navy-mono-db-2.webp" alt="" aria-hidden="true" class="scat__img"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/navy-mono-db-3.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 3"></button><button type="button" class="scat__dot" aria-label="View 2 of 3"></button><button type="button" class="scat__dot" aria-label="View 3 of 3"></button></div></div><h3 class="scat__name">Navy Monochrome Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
+        <li class="scat__item" data-cat="suit" data-name="Tobacco Brown Double-Breasted Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/tobacco-db-1.webp" alt="Tobacco Brown Double-Breasted Suit" class="scat__img is-on"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/tobacco-db-2.webp" alt="" aria-hidden="true" class="scat__img"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/tobacco-db-3.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 3"></button><button type="button" class="scat__dot" aria-label="View 2 of 3"></button><button type="button" class="scat__dot" aria-label="View 3 of 3"></button></div></div><h3 class="scat__name">Tobacco Brown Double-Breasted Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
+        <li class="scat__item" data-cat="suit" data-name="Navy Windowpane Check Suit"><div class="scat__media"><a href="#contact" data-book class="scat__pic"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/navy-check-1.webp" alt="Navy Windowpane Check Suit" class="scat__img is-on"><img loading="lazy" decoding="async" width="1000" height="1336" src="./images/suits/navy-check-2.webp" alt="" aria-hidden="true" class="scat__img"></a><div class="scat__dots"><button type="button" class="scat__dot is-on" aria-label="View 1 of 2"></button><button type="button" class="scat__dot" aria-label="View 2 of 2"></button></div></div><h3 class="scat__name">Navy Windowpane Check Suit</h3><a href="https://wa.me/918555002624" target="_blank" rel="noopener" class="scat__btn scat__get">Get this made &middot; Price on request</a></li>
       </ul>
       <p class="scat__empty" id="scatEmpty" hidden>No pieces in this category yet.</p>
       </div>
@@ -1596,7 +1602,7 @@
 @media (prefers-reduced-motion:reduce){.hmis__badge svg{animation:none}}
 </style>
 <div class="fv" id="fv" role="dialog" aria-modal="true" aria-label="Suit photo" aria-hidden="true">
-  <img class="fv__img" id="fvImg" src="" alt="">
+  <img class="fv__img" id="fvImg" alt="">
   <div class="fv__top"><span class="fv__count" id="fvCount"></span><button class="fv__close" id="fvClose" type="button" aria-label="Close">&#10005;</button></div>
   <div class="fv__cap"><h3 class="fv__name" id="fvName"></h3><a class="fv__get" id="fvGet" href="https://wa.me/918555002624" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Get this made</a><span class="fv__hint"><span class="fv__t">Swipe for more &middot; swipe down to close</span><span class="fv__k">&larr; &rarr; for more &middot; Esc to close</span></span></div>
 </div>
@@ -1816,10 +1822,17 @@ document.addEventListener('click', function (e) {
     addEventListener('resize', function () { if (!phone()) pick(-1); });
   }
 
-  /* WhatsApp button shows its label once on phones */
+  /* WhatsApp button: on phones its label shows for 3s as soon as the button is on screen, then it shrinks to the icon */
   var wa = document.querySelector('.wa');
   if (wa && phone()) {
-    setTimeout(function () { wa.classList.add('is-peek'); setTimeout(function () { wa.classList.remove('is-peek'); }, 3600); }, 5200);
+    var waTxt = wa.querySelector('.wa__txt'), waOrig = waTxt ? waTxt.textContent : '', waTries = 0;
+    (function waWait() {
+      var r = wa.getBoundingClientRect(), el = r.width ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+      if (!(el && el.closest('.wa')) && waTries++ < 60) { setTimeout(waWait, 150); return; }
+      if (waTxt) waTxt.textContent = 'Book an appointment';
+      wa.classList.add('is-peek');
+      setTimeout(function () { wa.classList.remove('is-peek'); setTimeout(function () { if (waTxt) waTxt.textContent = waOrig; }, 700); }, 3000);
+    })();
   }
 
   /* ethnic page: swipe sideways to change the collection */

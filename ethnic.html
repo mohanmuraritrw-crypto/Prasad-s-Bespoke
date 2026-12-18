@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Wedding Sherwanis, Bandhgalas &amp; Kurtas in Secunderabad | Prasad's Bespoke</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="description" content="Made-to-measure wedding sherwanis, bandhgalas, kurtas and sadri / Nehru jackets for the groom and his family. Free consultation and fittings at our Secunderabad studio.">
 <link rel="canonical" href="https://prasadsbespoke.com/ethnic.html">
 <meta property="og:title" content="Wedding Sherwanis, Bandhgalas &amp; Kurtas | Prasad's Bespoke">
@@ -34,6 +36,23 @@
       font-family:"Montserrat",Arial,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.86);transition:opacity .6s ease}
     .eth__hint i{width:6px;height:6px;border-radius:50%;background:#e8cfae;box-shadow:0 0 0 0 rgba(232,207,174,.6);animation:ethHintPulse 1.8s ease-out infinite}
     .eth__hint.is-off,.eth.is-open .eth__hint{opacity:0}
+  }
+  /* h1 keeps the small gold label look */
+  h1.eth__eye{margin:0;font-weight:400}
+  /* catalogue photos: only the photo on show is visible at rest, so no sliver of the next one shows */
+  .eth__slides img{visibility:hidden;transition:visibility 0s linear .85s}
+  .eth__slides img.is-cur{visibility:visible;transition-delay:0s}
+  .eth__card figure{contain:paint}
+  /* coming-soon styles */
+  .eth__ask{color:var(--gold-2)}
+  .eth__ask2{grid-column:1/-1;justify-self:start;margin-top:22px}
+  /* reassurance line under "Get this made" */
+  .pb-assure{display:block;margin:8px 0 0;font-family:"Montserrat",Arial,sans-serif;font-size:10.5px;line-height:1.6;letter-spacing:.04em;color:rgba(255,255,255,.72)}
+  .lb__cta{display:flex;flex-direction:column;align-items:flex-end;text-align:right;max-width:460px}
+  /* phones: the floating WhatsApp button steps aside while the catalogue or the photo viewer is open */
+  @media (max-width:760px){
+    body:has(.eth.is-open) .wa,body:has(.fv.open) .wa{opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .3s,transform .3s}
+    .eth__grid{padding-bottom:110px!important}
   }
   @keyframes ethHintPulse{0%{box-shadow:0 0 0 0 rgba(232,207,174,.6)}100%{box-shadow:0 0 0 9px rgba(232,207,174,0)}}
   @media (prefers-reduced-motion:reduce){.eth__hint i{animation:none}}
@@ -297,7 +316,7 @@
   </header>
 
   <div class="eth__info">
-    <div class="eth__eye">Wedding &amp; festive collection</div>
+    <h1 class="eth__eye">Wedding &amp; festive wear for men</h1>
     <div class="eth__for">For the groom, his father &amp; brothers</div>
     <div class="eth__count"><b id="ethNum">01</b> <span>/ 05</span></div>
     <p class="eth__desc" id="ethDesc"></p>
@@ -317,20 +336,20 @@
 </section>
 
 <div class="fv" id="fv" role="dialog" aria-modal="true" aria-label="Outfit photo" aria-hidden="true">
-  <img class="fv__img" id="fvImg" src="" alt="">
+  <img class="fv__img" id="fvImg" alt="">
   <div class="fv__top"><span class="fv__count" id="fvCount"></span><button class="fv__close" id="fvClose" type="button" aria-label="Close">✕</button></div>
-  <div class="fv__cap"><h3 class="fv__name" id="fvName"></h3><a class="fv__get" id="fvGet" href="https://wa.me/918555002624" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Get this made</a><span class="fv__hint" id="fvHint">Swipe for more views &middot; swipe down to close</span></div>
+  <div class="fv__cap"><h3 class="fv__name" id="fvName"></h3><a class="fv__get" id="fvGet" href="https://wa.me/918555002624" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Get this made</a><p class="pb-assure">Free consultation &middot; Fittings at our Secunderabad studio &middot; Reply within a few hours</p><span class="fv__hint" id="fvHint">Swipe for more views &middot; swipe down to close</span></div>
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Outfit photos" aria-hidden="true">
   <div class="lb__stage">
     <button class="lb__arrow --prev" id="lbPrev" type="button" aria-label="Previous photo">←</button>
-    <img class="lb__img" id="lbImg" src="" alt="">
+    <img class="lb__img" id="lbImg" alt="">
     <button class="lb__arrow --next" id="lbNext" type="button" aria-label="Next photo">→</button>
   </div>
   <div class="lb__bar">
     <div class="lb__info"><span class="lb__count" id="lbCount"></span><h3 class="lb__name" id="lbName"></h3></div>
     <div class="lb__thumbs" id="lbThumbs"></div>
-    <a class="lb__book" id="lbGet" href="https://wa.me/918555002624?text=Hello%20Prasad%E2%80%99s%20Bespoke%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Get this made</a>
+    <span class="lb__cta"><a class="lb__book" id="lbGet" href="https://wa.me/918555002624?text=Hello%20Prasad%E2%80%99s%20Bespoke%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Get this made</a><span class="pb-assure">Free consultation &middot; Fittings at our Secunderabad studio &middot; Reply within a few hours</span></span>
   </div>
   <button class="lb__close" id="lbClose" type="button" aria-label="Close">✕</button>
 </div>
@@ -338,6 +357,10 @@
 /* WhatsApp message for one outfit: its name + a link that WhatsApp shows as a photo preview (pages in /o/) */
 window.pbFromAd = function () {
   try { if (/[?&](gclid|gbraid|wbraid)=/.test(location.search) || /[?&]utm_source=(google|youtube)/i.test(location.search)) return true; return sessionStorage.getItem('pbAd') === '1'; } catch (e) { return false; }
+};
+window.pbAskWa = function (what) {
+  var lead = window.pbFromAd() ? 'I have seen your ad and I\u2019m interested in ' : 'Hi, I\u2019m interested in ';
+  return 'https://wa.me/918555002624?text=' + encodeURIComponent(lead + what);
 };
 window.pbOutfitWa = function (d, k) {
   var it = d.items[k], slug = d.id.replace(/s$/, '') + '-' + ('0' + (k + 1)).slice(-2);
@@ -371,7 +394,7 @@ window.pbOutfitWa = function (d, k) {
         ['Lavender Grey Sherwani', ['./images/ethnic/sherwanis/sherwani%204a.webp'], 'Lavender-grey sherwani with an embroidered hem border and ivory churidar']
       ] },
     { id:'sadri-nehru-jackets', title:'Sadri / Nehru Jackets', one:'sadri and Nehru jacket', desc:'A sleeveless layer that lifts any kurta, from office to celebration.',
-      bg:'', soon:true, items:[] },
+      bg:'./images/ethnic/bg/sadri.webp', pos:'center', soon:true, ask:'Sadri / Nehru jackets', items:[] },
     { id:'bandhgalas', title:'Bandhgalas', desc:'Indian formal at its finest. Structured, minimal and quietly grand.',
       bg:'./images/ethnic/bg/bandhgalas.webp', pos:'72% center',
       items:[
@@ -383,13 +406,14 @@ window.pbOutfitWa = function (d, k) {
         ['Navy Sequin Bandhgala', ['./images/ethnic/bandhgalas/bandhgala%206a.webp','./images/ethnic/bandhgalas/bandhgala%206b.webp','./images/ethnic/bandhgalas/bandhgala%206c.webp'], 'Navy sequinned bandhgala']
       ] },
     { id:'indo-western', title:'Indo-Western', desc:'Tradition, recut. Drapes, capes and modern silhouettes for the new function.',
-      bg:'', soon:true, items:[] }
+      bg:'./images/ethnic/bg/indo-western.webp', pos:'center', soon:true, ask:'Indo-Western outfits', items:[] }
   ];
 
   // phones get the light portrait crops (≤60KB); the 2560px photos stay for desktop
   var PHONE = matchMedia('(max-width:760px)').matches;
   if (PHONE) DATA.forEach(function (d) { if (d.bg) { d.bg = d.bg.replace(/\.webp$/, '-m.webp'); d.pos = 'center'; } });
 
+  var DIM = {"bandhgala%201a.webp":[898,1200],"bandhgala%201b.webp":[898,1200],"bandhgala%202a.webp":[898,1200],"bandhgala%202b.webp":[898,1200],"bandhgala%203a.webp":[898,1200],"bandhgala%203b.webp":[898,1200],"bandhgala%204a.webp":[1200,1200],"bandhgala%204b.webp":[1200,1200],"bandhgala%204c.webp":[1200,1200],"bandhgala%205a.webp":[1200,1200],"bandhgala%205b.webp":[1200,1200],"bandhgala%205c.webp":[1200,1200],"bandhgala%206a.webp":[1200,1200],"bandhgala%206b.webp":[478,673],"bandhgala%206c.webp":[1200,1200],"kurta%201a.webp":[898,1200],"kurta%201b.webp":[898,1200],"kurta%202a.webp":[1200,1200],"kurta%202b.webp":[1200,1200],"kurta%203a.webp":[898,1200],"kurta%203b.webp":[898,1200],"kurta%204a.webp":[1200,1200],"kurta%204b.webp":[1200,1200],"kurta%205a.webp":[898,1200],"kurta%205b.webp":[898,1200],"kurta%206a.webp":[898,1200],"kurta%207a.webp":[1200,1200],"kurta%207b.webp":[1200,1200],"kurta%207c.webp":[1200,1200],"sherwani%201a.webp":[898,1200],"sherwani%202a.webp":[898,1200],"sherwani%202b.webp":[898,1200],"sherwani%203a.webp":[898,1200],"sherwani%203b.webp":[898,1200],"sherwani%204a.webp":[898,1200]};   // real photo sizes (width, height)
   var stage = document.getElementById('eth');
   var list = document.getElementById('ethList');
   var layers = stage.querySelectorAll('[data-layer]');
@@ -414,14 +438,17 @@ window.pbOutfitWa = function (d, k) {
     var li = document.createElement('li');
     li.className = 'eth__item'; li.style.setProperty('--i', i); li.id = d.id;
     li.innerHTML = '<button type="button" class="eth__t"><sup>0' + (i + 1) + '</sup>' + d.title + '</button>' +
-                   '<button type="button" class="eth__more" tabindex="-1"><span>Know more</span></button>';
+                   (d.soon ? '<a class="eth__more eth__ask" tabindex="-1" href="https://wa.me/918555002624" target="_blank" rel="noopener"><span>Ask us on WhatsApp</span></a>'
+                           : '<button type="button" class="eth__more" tabindex="-1"><span>Know more</span></button>');
     var t = li.querySelector('.eth__t'), more = li.querySelector('.eth__more');
     t.addEventListener('mouseenter', function () { activate(i); });
     t.addEventListener('focus', function () { activate(i); });
     t.addEventListener('click', function () {
+      if (d.soon) { if (window.ethStopAuto) window.ethStopAuto(); activate(i); return; }   // coming soon: show it with its WhatsApp button
       open(i);                                         // the whole row opens that style's catalogue
     });
-    more.addEventListener('click', function () { open(i); });
+    if (d.soon) more.addEventListener('click', function () { more.href = window.pbAskWa(d.ask); });
+    else more.addEventListener('click', function () { open(i); });
     list.appendChild(li);
   });
 
@@ -446,11 +473,12 @@ window.pbOutfitWa = function (d, k) {
     pTitle.textContent = d.title;
     grid.scrollTop = 0;
     if (window.ethChips) window.ethChips(i);
-    if (d.soon) { grid.innerHTML = '<p class="eth__soon">Catalogue coming soon.<br><span>Every ' + (d.one || d.title.replace(/s$/, '').toLowerCase()) + ' is still made to order. <a href="https://wa.me/918555002624?text=Hello%20Prasad%E2%80%99s%20Bespoke%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book an appointment on WhatsApp</a> to have yours cut.</span></p>'; void grid.offsetWidth; grid.classList.add('show'); return; }
+    if (d.soon) { grid.innerHTML = '<p class="eth__soon">Catalogue coming soon.<br><span>Every ' + (d.one || d.title.replace(/s$/, '').toLowerCase()) + ' is still made to order, cut to your measure.</span></p><a class="eth__get eth__ask2" href="' + window.pbAskWa(d.ask) + '" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Ask us on WhatsApp</a>'; grid.querySelector('.eth__ask2').addEventListener('click', function () { this.href = window.pbAskWa(d.ask); }); void grid.offsetWidth; grid.classList.add('show'); return; }
     grid.innerHTML = d.items.map(function (it, k) {
       var pics = Array.isArray(it[1]) ? it[1] : [it[1]];
       var imgs = pics.map(function (src, j) {
-        return '<img src="' + src + '" alt="' + (it[2] || it[0]) + (pics.length > 1 ? ', view ' + (j + 1) : '') + '"' + (j ? ' loading="lazy"' : '') + '>';
+        var wh = DIM[src.split('/').pop()] || [900, 1200];
+        return '<img src="' + src + '" alt="' + (it[2] || it[0]) + (pics.length > 1 ? ', view ' + (j + 1) : '') + '" width="' + wh[0] + '" height="' + wh[1] + '" loading="lazy" decoding="async"' + (j ? '' : ' class="is-cur"') + '>';
       }).join('');
       return '<div class="eth__card" role="button" tabindex="0" style="--i:' + k + '" data-k="' + k + '">' +
              '<figure><div class="eth__slides">' + imgs + '</div></figure><hr><h3>' + it[0] + '</h3>' +
@@ -468,7 +496,7 @@ window.pbOutfitWa = function (d, k) {
       var k = +card.dataset.k;
       var track = card.querySelector('.eth__slides');
       var n = track.children.length, cur = 0, timer = null;
-      function go(x) { cur = (x + n) % n; track.style.transform = 'translateX(' + (-cur * 100) + '%)'; }
+      function go(x) { cur = (x + n) % n; track.style.transform = 'translateX(' + (-cur * 100) + '%)'; Array.prototype.forEach.call(track.children, function (im, j) { im.classList.toggle('is-cur', j === cur); }); }
       card._cycle = n > 1 ? function (on) { clearInterval(timer); if (on) timer = setInterval(function () { go(cur + 1); }, 1600); else go(0); } : null;
       if (n > 1) {
         card.addEventListener('mouseenter', function () { clearInterval(timer); go(cur + 1); timer = setInterval(function () { go(cur + 1); }, 1500); });
@@ -878,10 +906,17 @@ window.pbOutfitWa = function (d, k) {
     addEventListener('resize', function () { if (!phone()) pick(-1); });
   }
 
-  /* WhatsApp button shows its label once on phones */
+  /* WhatsApp button: on phones its label shows for 3s as soon as the button is on screen, then it shrinks to the icon */
   var wa = document.querySelector('.wa');
   if (wa && phone()) {
-    setTimeout(function () { wa.classList.add('is-peek'); setTimeout(function () { wa.classList.remove('is-peek'); }, 3600); }, 5200);
+    var waTxt = wa.querySelector('.wa__txt'), waOrig = waTxt ? waTxt.textContent : '', waTries = 0;
+    (function waWait() {
+      var r = wa.getBoundingClientRect(), el = r.width ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+      if (!(el && el.closest('.wa')) && waTries++ < 60) { setTimeout(waWait, 150); return; }
+      if (waTxt) waTxt.textContent = 'Book an appointment';
+      wa.classList.add('is-peek');
+      setTimeout(function () { wa.classList.remove('is-peek'); setTimeout(function () { if (waTxt) waTxt.textContent = waOrig; }, 700); }, 3000);
+    })();
   }
 
   /* ethnic page: swipe sideways to change the collection */
