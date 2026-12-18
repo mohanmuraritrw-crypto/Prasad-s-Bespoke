@@ -9,13 +9,23 @@
 <meta property="og:title" content="Wedding Sherwanis, Bandhgalas &amp; Kurtas | Prasad's Bespoke">
 <meta property="og:description" content="Made to measure for the groom, his father and brothers. Fittings at our Secunderabad studio.">
 <meta property="og:image" content="https://prasadsbespoke.com/o/img/sherwani-01.jpg">
-<link rel="preload" as="image" href="./images/ethnic/bg/kurtas.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./images/ethnic/bg/kurtas-m.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="./images/ethnic/bg/kurtas.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/cormorant-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/montserrat-400.woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ClothingStore","name":"Prasad's Bespoke","url":"https://prasadsbespoke.com","telephone":"+91 85550 02624","image":"https://prasadsbespoke.com/o/img/sherwani-01.jpg","priceRange":"₹₹₹","address":{"@type":"PostalAddress","streetAddress":"Shop No. 18, Ground Floor, MG Road, opp. Charmas, Kalasiguda","addressLocality":"Secunderabad","addressRegion":"Telangana","postalCode":"500003","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:30","closes":"20:30"}]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap">
+<style>
+  /* fonts hosted on the site (no Google Fonts round-trips): Cormorant 400 + italic 400, Montserrat 400/500 */
+  @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/cormorant-400.woff2) format("woff2")}
+  @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(./fonts/cormorant-400-italic.woff2) format("woff2")}
+  @font-face{font-family:"Montserrat";font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/montserrat-400.woff2) format("woff2")}
+  @font-face{font-family:"Montserrat";font-style:normal;font-weight:500;font-display:swap;src:url(./fonts/montserrat-500.woff2) format("woff2")}
+  /* phones: first screen paints at once (no loading screen, no fade or slide-in); later changes keep their animation */
+  @media (max-width:760px){ .pl{display:none!important} }
+  .eth--instant .eth__bg,.eth--instant .eth__item,.eth--instant .eth__desc{transition:none!important}
+</style>
 <style>
   :root{
     --ink:#0c0805; --gold:#d9b48a; --gold-2:#e8cfae; --gold-deep:#b08d66;
@@ -363,6 +373,10 @@ window.pbOutfitWa = function (d, k) {
       bg:'', soon:true, items:[] }
   ];
 
+  // phones get the light portrait crops (≤60KB); the 2560px photos stay for desktop
+  var PHONE = matchMedia('(max-width:760px)').matches;
+  if (PHONE) DATA.forEach(function (d) { if (d.bg) { d.bg = d.bg.replace(/\.webp$/, '-m.webp'); d.pos = 'center'; } });
+
   var stage = document.getElementById('eth');
   var list = document.getElementById('ethList');
   var layers = stage.querySelectorAll('[data-layer]');
@@ -374,8 +388,13 @@ window.pbOutfitWa = function (d, k) {
   var current = -1, front = 0, openIdx = -1;
   var FAM = '<a class="eth__fam" href="https://wa.me/918555002624?text=Hello%20Prasad%E2%80%99s%20Bespoke%2C%20I%E2%80%99d%20like%20matching%20family%20outfits%20for%20a%20wedding." target="_blank" rel="noopener"><b>Dressing the father of the groom?</b> Matching family sets for the whole wedding. <i aria-hidden="true">&rarr;</i></a>';
 
-  // preload backgrounds
-  DATA.forEach(function (d) { if (d.bg) { var im = new Image(); im.src = d.bg; } });
+  // backgrounds: only the first one loads at start; after the page has loaded, the next one in the
+  // rotation is fetched, and the rest 2s later
+  function preloadBg(k) { var d = DATA[k]; if (d && d.bg && !d._pre) { d._pre = 1; (new Image()).src = d.bg; } }
+  window.addEventListener('load', function () {
+    for (var k = 1; k < DATA.length; k++) { var j = (current + k) % DATA.length; if (DATA[j].bg) { preloadBg(j); break; } }
+    setTimeout(function () { DATA.forEach(function (d, k) { preloadBg(k); }); }, 2000);
+  });
 
   // build the title list
   DATA.forEach(function (d, i) {
@@ -533,7 +552,12 @@ window.pbOutfitWa = function (d, k) {
   var start = Math.max(0, DATA.findIndex(function (d) { return '#' + d.id === location.hash; }));
   layers[0].style.backgroundImage = 'url("' + DATA[start].bg + '")';
   current = -1; front = 0;
+  if (PHONE) stage.classList.add('eth--instant', 'is-ready');
   activate(start);
+  if (PHONE) {
+    desc.textContent = DATA[start].soon ? 'Catalogue coming soon. ' + DATA[start].desc : DATA[start].desc; desc.style.opacity = 1;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove('eth--instant'); }); });
+  }
   window.ethReady = function () { stage.classList.add('is-ready'); };
   // phones: until a style is picked, the backgrounds take turns on their own
   (function () {
@@ -555,6 +579,7 @@ window.pbOutfitWa = function (d, k) {
 /* loading screen: counts to 100%, then splits open and starts the title animation */
 (function () {
   var pl = document.getElementById('pl'), pct = document.getElementById('plPct');
+  if (matchMedia('(max-width:760px)').matches) { pl.classList.add('is-gone'); return; }   // phones: no loading screen
   var n = 0, loaded = false, t0 = Date.now();
   window.addEventListener('load', function () { loaded = true; });
   (function tick() {
