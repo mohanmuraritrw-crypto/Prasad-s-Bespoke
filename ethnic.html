@@ -25,6 +25,18 @@
   /* phones: first screen paints at once (no loading screen, no fade or slide-in); later changes keep their animation */
   @media (max-width:760px){ .pl{display:none!important} }
   .eth--instant .eth__bg,.eth--instant .eth__item,.eth--instant .eth__desc{transition:none!important}
+  /* the big photo opens its catalogue; phones get a small hint the first time */
+  .eth__bg{cursor:pointer}
+  .eth__hint{display:none}
+  @media (max-width:760px){
+    .eth__hint{display:inline-flex;align-items:center;gap:9px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;white-space:nowrap;
+      padding:8px 14px;border-radius:999px;border:1px solid rgba(232,207,174,.32);background:rgba(12,8,5,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+      font-family:"Montserrat",Arial,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.86);transition:opacity .6s ease}
+    .eth__hint i{width:6px;height:6px;border-radius:50%;background:#e8cfae;box-shadow:0 0 0 0 rgba(232,207,174,.6);animation:ethHintPulse 1.8s ease-out infinite}
+    .eth__hint.is-off,.eth.is-open .eth__hint{opacity:0}
+  }
+  @keyframes ethHintPulse{0%{box-shadow:0 0 0 0 rgba(232,207,174,.6)}100%{box-shadow:0 0 0 9px rgba(232,207,174,0)}}
+  @media (prefers-reduced-motion:reduce){.eth__hint i{animation:none}}
 </style>
 <style>
   :root{
@@ -276,6 +288,7 @@
   <div class="eth__bg on" data-layer></div>
   <div class="eth__bg" data-layer></div>
   <div class="eth__shade"></div>
+  <div class="eth__hint" id="ethHint" aria-hidden="true"><i></i>Tap to view the collection</div>
 
   <header class="eth__bar">
     <a class="eth__back" href="./index.html"><i>←</i><b>Back to the house</b></a>
@@ -546,6 +559,28 @@ window.pbOutfitWa = function (d, k) {
   // while the panel is open, leaving the titles brings the background back to the opened style
   list.addEventListener('mouseleave', function () { if (openIdx > -1) activate(openIdx); });
   document.getElementById('ethClose').addEventListener('click', close);
+  // tapping the big photo opens the catalogue of the style showing, same as its "Know more"
+  stage.addEventListener('click', function (e) {
+    if (openIdx > -1 || current < 0) return;
+    if (e.target.closest('a,button,input,.eth__panel,.eth__list,.eth__bar')) return;
+    if (window.ethStopAuto) window.ethStopAuto();
+    open(current);
+  });
+  // phones: "Tap to view the collection" sits in the free space between the text and the list,
+  // and fades after the first tap or 4 seconds
+  (function () {
+    var hint = document.getElementById('ethHint'); if (!hint || !PHONE) return;
+    var info = stage.querySelector('.eth__info');
+    function place() {
+      var a = info.getBoundingClientRect().bottom, b = list.getBoundingClientRect().top, s = stage.getBoundingClientRect().top;
+      hint.style.top = (b > a ? (a + b) / 2 : a + 18) - s + 'px';
+    }
+    function off() { hint.classList.add('is-off'); stage.removeEventListener('touchstart', off); stage.removeEventListener('click', off); }
+    place(); addEventListener('resize', place); addEventListener('load', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    stage.addEventListener('touchstart', off, { passive: true }); stage.addEventListener('click', off);
+    setTimeout(off, 4000);
+  })();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
   // start: first style shown, titles pan in 150ms apart; #kurtas etc. in the link opens that style
