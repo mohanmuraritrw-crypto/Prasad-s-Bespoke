@@ -35,7 +35,7 @@
       padding:8px 14px;border-radius:999px;border:1px solid rgba(232,207,174,.32);background:rgba(12,8,5,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
       font-family:"Montserrat",Arial,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.86);transition:opacity .6s ease}
     .eth__hint i{width:6px;height:6px;border-radius:50%;background:#e8cfae;box-shadow:0 0 0 0 rgba(232,207,174,.6);animation:ethHintPulse 1.8s ease-out infinite}
-    .eth__hint.is-off,.eth.is-open .eth__hint{opacity:0}
+    .eth__hint.is-off,.eth.is-open .eth__hint,.eth.is-soon .eth__hint{opacity:0}
   }
   /* h1 keeps the small gold label look */
   h1.eth__eye{margin:0;font-weight:400}
@@ -142,7 +142,7 @@
     .eth__count{font-size:44px;margin:8px 0 4px}
     .eth__desc{font-size:15px;min-height:0}
     .eth__shade{background:linear-gradient(to bottom,rgba(12,8,5,.75) 0%,rgba(12,8,5,.35) 45%,rgba(12,8,5,.85) 100%)}
-    .eth__list{right:20px;left:20px;top:auto;bottom:6vh;transform:none}
+    .eth__list{right:20px;left:20px;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:none}
     .eth__t{font-size:38px}
     .eth.is-open .eth__t{font-size:24px}
     .eth.is-open .eth__more,.eth.is-open .eth__t sup{display:none}
@@ -289,6 +289,8 @@
 .fv__top{top:0;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)}
 .fv__cap{bottom:0;flex-direction:column;align-items:flex-start;gap:6px;padding:40px 18px 26px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
 .fv.hide-ui .fv__top,.fv.hide-ui .fv__cap{opacity:0;pointer-events:none}
+.fv:not(.hide-ui) .fv__img{top:56px;height:calc(100% - 56px - var(--fvcap,200px))}
+.fv__cap{background:#060403;padding-top:14px}
 .fv__count{font-variant-numeric:lining-nums tabular-nums;font-family:"Montserrat",Arial,sans-serif;font-size:11px;letter-spacing:.24em;color:#e8cfae}
 .fv__close{width:42px;height:42px;border-radius:50%;border:1px solid rgba(232,207,174,.5);background:rgba(20,14,10,.5);color:#f3dcc0;font-size:15px;display:grid;place-items:center}
 .fv__name{margin:0;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:26px;color:#fff}
@@ -438,7 +440,7 @@ window.pbOutfitWa = function (d, k) {
     var li = document.createElement('li');
     li.className = 'eth__item'; li.style.setProperty('--i', i); li.id = d.id;
     li.innerHTML = '<button type="button" class="eth__t"><sup>0' + (i + 1) + '</sup>' + d.title + '</button>' +
-                   (d.soon ? '<a class="eth__more eth__ask" tabindex="-1" href="https://wa.me/918555002624" target="_blank" rel="noopener"><span>Ask us on WhatsApp</span></a>'
+                   (d.soon ? '<a class="eth__more eth__ask" tabindex="-1" data-ask="' + d.ask + '" href="' + window.pbAskWa(d.ask) + '" target="_blank" rel="noopener"><span>Ask us on WhatsApp</span></a>'
                            : '<button type="button" class="eth__more" tabindex="-1"><span>Know more</span></button>');
     var t = li.querySelector('.eth__t'), more = li.querySelector('.eth__more');
     t.addEventListener('mouseenter', function () { activate(i); });
@@ -447,7 +449,7 @@ window.pbOutfitWa = function (d, k) {
       if (d.soon) { if (window.ethStopAuto) window.ethStopAuto(); activate(i); return; }   // coming soon: show it with its WhatsApp button
       open(i);                                         // the whole row opens that style's catalogue
     });
-    if (d.soon) more.addEventListener('click', function () { more.href = window.pbAskWa(d.ask); });
+    if (d.soon) ['pointerdown', 'touchstart', 'click'].forEach(function (ev) { more.addEventListener(ev, function () { more.href = window.pbAskWa(d.ask); }, { passive: true }); });
     else more.addEventListener('click', function () { open(i); });
     list.appendChild(li);
   });
@@ -464,6 +466,7 @@ window.pbOutfitWa = function (d, k) {
     back.style.backgroundImage = DATA[i].bg ? 'url("' + DATA[i].bg + '")' : 'radial-gradient(120% 90% at 70% 40%, #3a2a1f 0%, #120c08 70%)'; back.style.backgroundPosition = DATA[i].pos || '';
     back.classList.add('on'); layers[front].classList.remove('on'); front = 1 - front;
     num.textContent = ('0' + (i + 1)).slice(-2);
+    stage.classList.toggle('is-soon', !!DATA[i].soon);
     desc.style.opacity = 0;
     setTimeout(function () { desc.textContent = DATA[i].soon ? 'Catalogue coming soon. ' + DATA[i].desc : DATA[i].desc; desc.style.opacity = 1; }, 250);
   }
@@ -605,6 +608,7 @@ window.pbOutfitWa = function (d, k) {
     }
     function off() { hint.classList.add('is-off'); stage.removeEventListener('touchstart', off); stage.removeEventListener('click', off); }
     place(); addEventListener('resize', place); addEventListener('load', place);
+    window.ethHintPlace = place;
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     stage.addEventListener('touchstart', off, { passive: true }); stage.addEventListener('click', off);
     setTimeout(off, 4000);
@@ -622,6 +626,7 @@ window.pbOutfitWa = function (d, k) {
     requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove('eth--instant'); }); });
   }
   window.ethReady = function () { stage.classList.add('is-ready'); };
+  addEventListener('load', function () { document.querySelectorAll('.eth__ask[data-ask]').forEach(function (x) { x.href = window.pbAskWa(x.getAttribute('data-ask')); }); });
   // phones: until a style is picked, the backgrounds take turns on their own
   (function () {
     if (!matchMedia('(max-width:760px)').matches || location.hash || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
@@ -1006,11 +1011,13 @@ document.addEventListener('click', function(e){
   /* full-screen viewer: every photo of the selected collection in one swipeable run */
   var fv = document.getElementById('fv'), img = document.getElementById('fvImg'), nm = document.getElementById('fvName'), cnt = document.getElementById('fvCount');
   var seq = [], at = 0;
+  function fitCap() { var c = fv.querySelector('.fv__cap'); if (c) fv.style.setProperty('--fvcap', c.offsetHeight + 'px'); }
+  addEventListener('resize', function () { if (fv.classList.contains('open')) fitCap(); });
   function show(i, dir) {
     at = (i + seq.length) % seq.length; var s = seq[at];
     img.classList.remove('--anim'); img.style.transition = 'none';
     img.style.transform = dir ? 'translateX(' + (dir * 40) + '%)' : 'scale(.97)'; img.style.opacity = '0';
-    img.src = s.src; img.alt = s.alt || s.name; nm.textContent = s.name; cnt.textContent = (at + 1) + ' / ' + seq.length;
+    img.src = s.src; img.alt = s.alt || s.name; nm.textContent = s.name; cnt.textContent = (at + 1) + ' / ' + seq.length; fitCap();
     void img.offsetWidth; img.style.transition = ''; img.classList.add('--anim'); img.style.transform = 'none'; img.style.opacity = '1';
     [1, -1].forEach(function (o) { var p = seq[(at + o + seq.length) % seq.length]; if (p) (new Image()).src = p.src; });
   }
@@ -1020,7 +1027,7 @@ document.addEventListener('click', function(e){
     var it = d.items[k];   /* only the photos of the outfit that was tapped */
     (Array.isArray(it[1]) ? it[1] : [it[1]]).forEach(function (src, jj) { if (jj === j) start = seq.length; seq.push({ src: src, name: it[0], alt: it[2] }); });
     document.getElementById('fvHint').textContent = seq.length > 1 ? 'Swipe for more views \u00b7 swipe down to close' : 'Swipe down to close';
-    fv.classList.remove('hide-ui'); fv.classList.add('open'); fv.setAttribute('aria-hidden', 'false'); show(start, 0);
+    fv.classList.remove('hide-ui'); fv.classList.add('open'); fv.setAttribute('aria-hidden', 'false'); show(start, 0); fitCap();
   };
   function close() { fv.classList.remove('open'); fv.setAttribute('aria-hidden', 'true'); }
   document.getElementById('fvClose').addEventListener('click', close);
