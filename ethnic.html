@@ -481,13 +481,28 @@ window.pbOutfitWa = function (d, k) {
     setTimeout(function () { desc.textContent = DATA[i].soon ? 'Catalogue coming soon. ' + DATA[i].desc : DATA[i].desc; desc.style.opacity = 1; }, 250);
   }
 
-  function fill(i) {
-    var d = DATA[i];
-    pTitle.textContent = d.title;
-    grid.scrollTop = 0;
-    if (window.ethChips) window.ethChips(i);
-    if (d.soon) { grid.innerHTML = '<p class="eth__soon">Catalogue coming soon.<br><span>Every ' + (d.one || d.title.replace(/s$/, '').toLowerCase()) + ' is still made to order, cut to your measure.</span></p><a class="eth__get eth__ask2" href="' + window.pbAskWa(d.ask) + '" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Ask us on WhatsApp</a>'; grid.querySelector('.eth__ask2').addEventListener('click', function () { this.href = window.pbAskWa(d.ask); }); void grid.offsetWidth; grid.classList.add('show'); return; }
-    grid.innerHTML = d.items.map(function (it, k) {
+  var BUILT = {}, gridIdx = -1;        /* ready-made catalogue cards per style, built after load */
+  function build(i) {
+    var d = DATA[i]; if (BUILT[i] || d.soon) return BUILT[i];
+    var box = document.createElement('div');
+    box.innerHTML = cardsHtml(d);
+    setupSlides(d, box);
+    return (BUILT[i] = box);
+  }
+  function park() {                    /* put the cards on screen back in their box */
+    if (gridIdx > -1 && BUILT[gridIdx]) while (grid.firstChild) BUILT[gridIdx].appendChild(grid.firstChild);
+    gridIdx = -1;
+  }
+  (function prebuild() {
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1); };
+    var start = function () {
+      var order = DATA.map(function (x, k) { return k; });
+      (function next() { var k = order.shift(); if (k === undefined) return; build(k); idle(next, { timeout: 2000 }); })();
+    };
+    if (document.readyState === 'complete') setTimeout(start, 1500); else addEventListener('load', function () { setTimeout(start, 1500); });
+  })();
+  function cardsHtml(d) {
+    return d.items.map(function (it, k) {
       var pics = Array.isArray(it[1]) ? it[1] : [it[1]];
       var imgs = pics.map(function (src, j) {
         var wh = DIM[src.split('/').pop()] || [900, 1200];
@@ -497,15 +512,26 @@ window.pbOutfitWa = function (d, k) {
              '<figure><div class="eth__slides">' + imgs + '</div></figure><hr><h3>' + it[0] + '</h3>' + pbPrice(d, k) +
              '<a class="eth__get" href="' + window.pbOutfitWa(d, k) + '" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Get this made</a></div>' +
              (k === d.items.length - 1 ? FAM : '');
-    }).join('');
-    grid.insertAdjacentHTML('beforeend', '<p class="eth__legal">This site uses cookies and analytics (Google, Microsoft Clarity) to improve your experience. <a href="./privacy.html">Privacy note</a></p>');
-    setupSlides(d);
+    }).join('') + '<p class="eth__legal">This site uses cookies and analytics (Google, Microsoft Clarity) to improve your experience. <a href="./privacy.html">Privacy note</a></p>';
+  }
+  function fill(i) {
+    var d = DATA[i];
+    pTitle.textContent = d.title;
+    grid.scrollTop = 0;
+    if (window.ethChips) window.ethChips(i);
+    park();
+    if (d.soon) { grid.innerHTML = '<p class="eth__soon">Catalogue coming soon.<br><span>Every ' + (d.one || d.title.replace(/s$/, '').toLowerCase()) + ' is still made to order, cut to your measure.</span></p><a class="eth__get eth__ask2" href="' + window.pbAskWa(d.ask) + '" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#waIcon"/></svg>Ask us on WhatsApp</a>'; grid.querySelector('.eth__ask2').addEventListener('click', function () { this.href = window.pbAskWa(d.ask); }); void grid.offsetWidth; grid.classList.add('show'); return; }
+    var box = build(i);
+    grid.textContent = '';
+    while (box.firstChild) grid.appendChild(box.firstChild);
+    gridIdx = i;
+    if (window.ethCardsSync) window.ethCardsSync();
     grid.scrollTop = 0;
     void grid.offsetWidth;
     grid.classList.add('show');
   }
-  function setupSlides(d) {
-    grid.querySelectorAll('.eth__card').forEach(function (card) {
+  function setupSlides(d, root) {
+    (root || grid).querySelectorAll('.eth__card').forEach(function (card) {
       var k = +card.dataset.k;
       var track = card.querySelector('.eth__slides');
       var n = track.children.length, cur = 0, timer = null;
@@ -575,11 +601,14 @@ window.pbOutfitWa = function (d, k) {
     panel.setAttribute('aria-hidden', 'false');
     if (wasOpen) {                       // swap cards: fade old ones out, new ones rise in
       grid.classList.remove('show'); pTitle.style.opacity = 0;
-      setTimeout(function () { fill(i); pTitle.style.opacity = 1; }, 300);
+      ++openTok; setTimeout(function () { if (openIdx === i) fill(i); pTitle.style.opacity = 1; }, 300);
     } else {
-      grid.classList.remove('show'); fill(i);
+      grid.classList.remove('show'); pTitle.textContent = DATA[i].title;
+      var tok = ++openTok;
+      requestAnimationFrame(function () { setTimeout(function () { if (tok === openTok && openIdx === i) fill(i); }, 0); });
     }
   }
+  var openTok = 0;
   window.ethOpenStyle = function (i) { open(i); };
   window.ethActivate = function (i) { activate(i); };
   window.ethChips = function (i) {
@@ -799,6 +828,19 @@ window.pbOutfitWa = function (d, k) {
 <style>
 @keyframes tfxTap{0%{scale:1}35%{scale:.965}100%{scale:1}}
 .tfx-tap{animation:tfxTap .42s cubic-bezier(.2,.7,.2,1)}
+/* phones / touch screens: tap feedback is a quick dim, not a scale of the whole card (much cheaper) */
+@media (max-width:760px),(hover:none) and (pointer:coarse){
+  @keyframes tfxTapO{0%{opacity:1}30%{opacity:.78}100%{opacity:1}}
+  .tfx-tap{animation:tfxTapO .28s ease-out}
+}
+/* phones / touch screens: no backdrop blur anywhere (it made every tap slow); solid see-through backgrounds instead */
+@media (max-width:760px),(hover:none) and (pointer:coarse){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .eth__panel{background:rgba(12,8,5,.92)!important}
+  .lb{background:rgba(10,7,4,.97)!important}
+  .wa{background:rgba(20,14,10,.9)!important}
+  .eth__hint{background:rgba(12,8,5,.62)!important}
+}
 @media (hover:none){
   a,button{-webkit-tap-highlight-color:transparent}
   .hcol__card.is-live img,.hocc__card.is-live img,.fm__card.is-live img,.eth__card.is-live img{transform:scale(1.06)}
@@ -840,9 +882,9 @@ window.pbOutfitWa = function (d, k) {
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
     var el = e.target.closest && e.target.closest(TAP); if (!el) return;
-    el.classList.remove('tfx-tap'); void el.offsetWidth; el.classList.add('tfx-tap');
+    el.classList.remove('tfx-tap'); requestAnimationFrame(function () { el.classList.add('tfx-tap'); });   /* no forced layout on the tap */
   }, { passive: true });
-  document.addEventListener('animationend', function (e) { if (e.animationName === 'tfxTap') e.target.classList.remove('tfx-tap'); });
+  document.addEventListener('animationend', function (e) { if (e.animationName === 'tfxTap' || e.animationName === 'tfxTapO') e.target.classList.remove('tfx-tap'); });
 
   if (!touch) return;
 
@@ -1017,6 +1059,7 @@ document.addEventListener('click', function(e){
     });
   }, 3400);
   new MutationObserver(function () { cards = cards.filter(function (c) { return document.body.contains(c); }); }).observe(grid, { childList: true });
+  window.ethCardsSync = function () { grid.querySelectorAll('.eth__card').forEach(function (c) { if (cards.indexOf(c) < 0 && c._n !== undefined) { cards.push(c); if (io) io.observe(c); } }); };
 
   /* full-screen viewer: every photo of the selected collection in one swipeable run */
   var fv = document.getElementById('fv'), img = document.getElementById('fvImg'), nm = document.getElementById('fvName'), cnt = document.getElementById('fvCount');
@@ -1037,7 +1080,9 @@ document.addEventListener('click', function(e){
     var it = d.items[k];   /* only the photos of the outfit that was tapped */
     (Array.isArray(it[1]) ? it[1] : [it[1]]).forEach(function (src, jj) { if (jj === j) start = seq.length; seq.push({ src: src, name: it[0], alt: it[2] }); });
     document.getElementById('fvHint').textContent = seq.length > 1 ? 'Swipe for more views \u00b7 swipe down to close' : 'Swipe down to close';
-    fv.classList.remove('hide-ui'); fv.classList.add('open'); fv.setAttribute('aria-hidden', 'false'); show(start, 0); fitCap();
+    img.style.opacity = '0';
+    fv.classList.remove('hide-ui'); fv.classList.add('open'); fv.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(function () { show(start, 0); });   /* viewer appears first, photo work on the next frame */
   };
   function close() { fv.classList.remove('open'); fv.setAttribute('aria-hidden', 'true'); }
   document.getElementById('fvClose').addEventListener('click', close);

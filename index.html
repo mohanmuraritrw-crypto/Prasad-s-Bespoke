@@ -1652,7 +1652,9 @@ document.addEventListener('click', function (e) {
     });
     if (!seq.length) return;
     if (pic._cycle) pic._cycle(false);
-    fv.classList.remove('hide-ui'); fv.classList.add('open'); fv.setAttribute('aria-hidden', 'false'); show(start, 0);
+    img.style.opacity = '0';
+    fv.classList.remove('hide-ui'); fv.classList.add('open'); fv.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(function () { show(start, 0); });   /* viewer appears first, photo work on the next frame */
   }
   function close() { fv.classList.remove('open'); fv.setAttribute('aria-hidden', 'true'); }
   document.addEventListener('click', function (e) {
@@ -1686,6 +1688,18 @@ document.addEventListener('click', function (e) {
 <style>
 @keyframes tfxTap{0%{scale:1}35%{scale:.965}100%{scale:1}}
 .tfx-tap{animation:tfxTap .42s cubic-bezier(.2,.7,.2,1)}
+/* phones / touch screens: tap feedback is a quick dim, not a scale of the whole card (much cheaper) */
+@media (max-width:760px),(hover:none) and (pointer:coarse){
+  @keyframes tfxTapO{0%{opacity:1}30%{opacity:.78}100%{opacity:1}}
+  .tfx-tap{animation:tfxTapO .28s ease-out}
+}
+/* phones / touch screens: no backdrop blur anywhere; solid see-through backgrounds instead */
+@media (max-width:760px),(hover:none) and (pointer:coarse){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .header.is-top{background:rgba(20,14,10,.5)!important}
+  .cdrop__panel{background:rgba(20,14,10,.92)!important}
+  .wa{background:rgba(20,14,10,.9)!important}
+}
 @media (hover:none){
   a,button{-webkit-tap-highlight-color:transparent}
   .hcol__card.is-live img,.hocc__card.is-live img,.fm__card.is-live img,.eth__card.is-live img{transform:scale(1.06)}
@@ -1727,9 +1741,9 @@ document.addEventListener('click', function (e) {
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
     var el = e.target.closest && e.target.closest(TAP); if (!el) return;
-    el.classList.remove('tfx-tap'); void el.offsetWidth; el.classList.add('tfx-tap');
+    el.classList.remove('tfx-tap'); requestAnimationFrame(function () { el.classList.add('tfx-tap'); });   /* no forced layout on the tap */
   }, { passive: true });
-  document.addEventListener('animationend', function (e) { if (e.animationName === 'tfxTap') e.target.classList.remove('tfx-tap'); });
+  document.addEventListener('animationend', function (e) { if (e.animationName === 'tfxTap' || e.animationName === 'tfxTapO') e.target.classList.remove('tfx-tap'); });
 
   if (!touch) return;
 
